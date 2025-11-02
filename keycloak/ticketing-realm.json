@@ -1,0 +1,59 @@
+{
+  "realm": "TicketingInventory",
+  "enabled": true,
+  "registrationAllowed": true,
+  "defaultRoles": ["user"],
+  "roles": {
+    "realm": [
+      { "name": "super-admin" },
+      { "name": "admin" },
+      { "name": "it" },
+      { "name": "maintenance" },
+      { "name": "user" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "frontend",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ]
+    },
+    {
+      "clientId": "backend",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "serviceAccountsEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "secret": "changeme",
+      "redirectUris": [
+        "http://localhost:4000/*"
+      ]
+    }
+  ]
+  ,
+  "users": [
+    {
+      "username": "daffa85",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "wkwkcrot69", "temporary": false }
+      ],
+      "realmRoles": ["super-admin"]
+    }
+  ]
+}
